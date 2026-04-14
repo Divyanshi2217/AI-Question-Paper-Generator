@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{{ subject }} Question Paper</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body>
+
+  <div class="result-page">
+
+    <!-- Header Row -->
+    <div class="result-header">
+
+      <!-- Title & Meta -->
+      <div class="result-title-block">
+        <h2>
+          <span class="subject-name">{{ subject }}</span><br>
+          Question Paper
+        </h2>
+        <div class="result-meta">
+          <span class="meta-tag accent">{{ difficulty | capitalize }} Level</span>
+          <span class="meta-tag">{{ num_questions }} Questions</span>
+          <span class="meta-tag">{{ marks_per_q }} Marks Each</span>
+          <span class="meta-tag">Time: {{ (num_questions * 3) }} min</span>
+        </div>
+      </div>
+
+      <!-- Total Marks Badge (top-right) -->
+      <div class="marks-badge">
+        <div class="marks-num">{{ total_marks }}</div>
+        <div class="marks-label">Total Marks</div>
+      </div>
+
+    </div>
+
+    <!-- Ornamental Divider -->
+    <div class="ornamental-divider">
+      <span>✦ &nbsp; All questions are compulsory &nbsp; ✦</span>
+    </div>
+
+    <!-- Questions -->
+    <div class="questions-list">
+      {% for q in questions %}
+      <div class="question-item" style="animation-delay: {{ loop.index0 * 0.05 }}s">
+        <div class="q-number">Q{{ loop.index }}.</div>
+        <div class="q-body">
+          <div class="q-text">{{ q.question }}</div>
+          <div class="q-answer-space"></div>
+        </div>
+        <div class="q-marks">[{{ q.marks }} Marks]</div>
+      </div>
+      {% endfor %}
+    </div>
+
+    <!-- Footer -->
+    <div class="result-footer">
+      <a href="/" class="btn-back">← Generate New Paper</a>
+      <button class="btn-print" onclick="window.print()">Print / Save PDF</button>
+    </div>
+
+  </div>
+
+</body>
+</html>

@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Question Paper Generator</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body>
+
+  <!-- Loading Overlay -->
+  <div class="loading-overlay" id="loadingOverlay">
+    <div class="loading-spinner"></div>
+    <div class="loading-text">Crafting your paper…</div>
+    <div class="loading-sub">Generating questions</div>
+  </div>
+
+  <div class="page-wrap">
+
+    <!-- Hero -->
+    <div class="hero">
+     
+      <h1>Question Paper<br><em>Generator</em></h1>
+      <p class="hero-sub">Create personalised exam papers in seconds. Choose your subject, difficulty, and question count.</p>
+    </div>
+
+    <!-- Form -->
+    <form class="form-card" action="/generate" method="POST" id="genForm">
+
+      <!-- Subject -->
+      <div class="field-group">
+        <label class="field-label" for="subject">Subject <span>*</span></label>
+        <select name="subject" id="subject" required>
+          <option value="" disabled selected>Select a subject…</option>
+          {% for subject in subjects %}
+          <option value="{{ subject }}">{{ subject }}</option>
+          {% endfor %}
+        </select>
+      </div>
+
+      <!-- Difficulty -->
+      <div class="field-group">
+        <label class="field-label">Difficulty Level <span>*</span></label>
+        <div class="difficulty-grid">
+          <div class="diff-option">
+            <input type="radio" name="difficulty" id="easy" value="easy" required />
+            <label class="diff-label" for="easy">
+              <span class="diff-icon">🌱</span>
+              <span class="diff-name">Easy</span>
+              <span class="diff-marks">2 marks / Q</span>
+            </label>
+          </div>
+          <div class="diff-option">
+            <input type="radio" name="difficulty" id="medium" value="medium" />
+            <label class="diff-label" for="medium">
+              <span class="diff-icon">⚡</span>
+              <span class="diff-name">Medium</span>
+              <span class="diff-marks">4 marks / Q</span>
+            </label>
+          </div>
+          <div class="diff-option">
+            <input type="radio" name="difficulty" id="hard" value="hard" />
+            <label class="diff-label" for="hard">
+              <span class="diff-icon">🔥</span>
+              <span class="diff-name">Hard</span>
+              <span class="diff-marks">6 marks / Q</span>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <!-- Number of Questions -->
+      <div class="field-group">
+        <label class="field-label" for="num_questions">Number of Questions <span>*</span></label>
+        <div class="range-wrap">
+          <div class="range-display">
+            <span id="rangeVal">10</span>
+            <small>questions</small>
+          </div>
+          <input type="range" name="num_questions" id="num_questions"
+                 min="5" max="30" value="10" step="1" />
+          <div class="range-labels">
+            <span>5</span><span>10</span><span>15</span><span>20</span><span>25</span><span>30</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Submit -->
+      <button type="submit" class="btn-generate" id="generateBtn">
+        <span>Generate Question Paper <span class="btn-arrow">→</span></span>
+      </button>
+
+    </form>
+
+  </div>
+
+  <script>
+    const slider = document.getElementById('num_questions');
+    const display = document.getElementById('rangeVal');
+    slider.addEventListener('input', () => { display.textContent = slider.value; });
+
+    document.getElementById('genForm').addEventListener('submit', function(e) {
+      const subject = document.getElementById('subject').value;
+      const diff = document.querySelector('input[name="difficulty"]:checked');
+      if (!subject || !diff) { e.preventDefault(); return; }
+      document.getElementById('loadingOverlay').classList.add('active');
+    });
+  </script>
+
+</body>
+</html>
